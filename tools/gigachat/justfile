@@ -1,0 +1,23 @@
+set dotenv-load := false
+
+root := justfile_directory() + "/../.."
+python := root + "/.venv/bin/python"
+gigachat_tool := justfile_directory() + "/edit_russian.py"
+
+default:
+    @just --justfile {{ quote(justfile()) }} --list
+
+test:
+    cd {{ quote(root) }} && {{ quote(python) }} -m unittest discover -s tests -v
+
+dry-run INPUT OUTPUT:
+    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --dry-run
+
+edit INPUT OUTPUT:
+    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }}
+
+edit-force INPUT OUTPUT:
+    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --force
+
+inbox NAME:
+    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(root + "/docs/ru/inbox/" + NAME) }} {{ quote(root + "/docs/ru/approved/" + NAME) }}

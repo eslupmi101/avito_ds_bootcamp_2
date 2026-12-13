@@ -1,0 +1,25 @@
+# Notebook runtime
+jupyterlab
+notebook
+ipykernel
+ipywidgets
+nbformat
+pdf2image  # Requires Poppler (brew install poppler)
+requests
+python-dotenv
+
+# Data analysis and visualization
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+plotly
+openpyxl
+pyarrow
+
+# Classical machine learning
+scikit-learn
+xgboost
+lightgbm
+catboost

@@ -149,7 +149,7 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Environments and local credentials
 .env
 .envrc
 .venv
@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/
+.DS_Store
+
+# Local experiment outputs (reports stay in Git)
+/artifacts/
+/catboost_info/
+
+# Keep report metadata tracked.
+
+# End of project-specific ignores.

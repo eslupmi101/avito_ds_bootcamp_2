@@ -1,0 +1,6 @@
+{
+  "jupyter": {
+    "enabled": true,
+    "kernel_selections": { "python": "avito-ds-ml" }
+  }
+}
