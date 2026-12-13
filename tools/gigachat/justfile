@@ -11,13 +11,13 @@ test:
     cd {{ quote(root) }} && {{ quote(python) }} -m unittest discover -s tests -v
 
 dry-run INPUT OUTPUT:
-    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --dry-run
+    cd {{ quote(root) }} && {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --dry-run
 
 edit INPUT OUTPUT:
-    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }}
+    cd {{ quote(root) }} && {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }}
 
 edit-force INPUT OUTPUT:
-    {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --force
+    cd {{ quote(root) }} && {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(INPUT) }} {{ quote(OUTPUT) }} --force
 
 inbox NAME:
     {{ quote(python) }} {{ quote(gigachat_tool) }} {{ quote(root + "/docs/ru/inbox/" + NAME) }} {{ quote(root + "/docs/ru/approved/" + NAME) }}
