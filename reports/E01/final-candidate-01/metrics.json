@@ -1,0 +1,50 @@
+{
+  "experiment": "E01",
+  "run": "final-candidate-01",
+  "train_days": [
+    0,
+    1,
+    2
+  ],
+  "valid_day": 3,
+  "features": [
+    "pctr",
+    "price",
+    "item_age_days",
+    "category",
+    "location_id"
+  ],
+  "params": {
+    "loss_function": "RMSE",
+    "iterations": 600,
+    "depth": 7,
+    "learning_rate": 0.05,
+    "random_seed": 42,
+    "thread_count": 4,
+    "cat_features": [
+      "category",
+      "location_id"
+    ],
+    "allow_writing_files": false,
+    "verbose": 100
+  },
+  "rows": 628634,
+  "groups": 5938,
+  "ndcg10": 0.2551376841964395,
+  "seconds": 160.291,
+  "python": "3.12.11",
+  "packages": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "catboost": "1.2.10"
+  },
+  "data_sha256": "e3ab95397608c42989a577a8b0016dc300b49f9e192aec96e2468edf3d6f36b0",
+  "code_sha256": {
+    "experiments/E01.py": "abcac4aa09b31b78d895a3bc3c175a3befcb94fcee7c5c1420986d83e0172927",
+    "research/E01.md": "8b2ce90984c5a7ef32bc5752c4a3d97bcdebb893aa59adeb4c8f267ce6ca23c8",
+    "ranking/common.py": "6850ae4e185eab2f5bc7b38e0c050ffdfe4b555f0721a36597b45a0a39c141be",
+    "ranking/run.py": "71859c32289fe751803c36baa8ccb7816c866d0db5aba423f3709e062fd4e7fc"
+  },
+  "predictions_sha256": "5858f2d41af5a9bd343ee07fb9f67d82f1a65981c788ae7a6442225768f70aea"
+}

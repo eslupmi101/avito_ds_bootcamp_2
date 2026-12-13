@@ -1,0 +1,24 @@
+{
+  "ndcg10": 0.2620607044391585,
+  "control_ndcg10": 0.2620607044391585,
+  "delta": 0.0,
+  "ci95": [
+    0.0,
+    0.0
+  ],
+  "groups": 5938,
+  "slices": {
+    "contact": {
+      "groups": 241,
+      "delta": 0.0
+    },
+    "open_only": {
+      "groups": 5697,
+      "delta": 0.0
+    }
+  },
+  "experiment": "E00",
+  "run": "post-push",
+  "control": "pctr",
+  "verifier_sha256": "81eb2038845ac65c9d8f8134d4e73a93f4c3a2788f489593ba60590cafd9f7f9"
+}
