@@ -1,0 +1,33 @@
+{
+  "experiment": "E00",
+  "run": "post-push",
+  "train_days": [
+    0,
+    1,
+    2
+  ],
+  "valid_day": 3,
+  "features": [
+    "pctr"
+  ],
+  "params": {},
+  "rows": 628634,
+  "groups": 5938,
+  "ndcg10": 0.2620607044391585,
+  "seconds": 3.382,
+  "python": "3.12.11",
+  "packages": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "catboost": "1.2.10"
+  },
+  "data_sha256": "e3ab95397608c42989a577a8b0016dc300b49f9e192aec96e2468edf3d6f36b0",
+  "code_sha256": {
+    "experiments/E00.py": "01eee8f3513c9407108a806b1d4c6f4714e908733d1e418107e6b1ecf80bf629",
+    "research/E00.md": "02d8eee1da0d9a5fbf2b0707d588b9a788d84cdf36c19bdcce2192403491273e",
+    "ranking/common.py": "6850ae4e185eab2f5bc7b38e0c050ffdfe4b555f0721a36597b45a0a39c141be",
+    "ranking/run.py": "71859c32289fe751803c36baa8ccb7816c866d0db5aba423f3709e062fd4e7fc"
+  },
+  "predictions_sha256": "f61b22fc9fc39e2c98adc306121c20f60c72d865d502c22806c62cf22a841642"
+}
