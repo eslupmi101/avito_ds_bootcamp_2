@@ -1,0 +1,27 @@
+{
+  "ndcg10": 0.2551376841964395,
+  "control_ndcg10": 0.2620607044391585,
+  "delta": -0.006923020242719003,
+  "ci95": [
+    -0.011452372593796516,
+    -0.002477768654256786
+  ],
+  "groups": 5938,
+  "slices": {
+    "contact": {
+      "groups": 241,
+      "delta": 0.002483530253959619
+    },
+    "open_only": {
+      "groups": 5697,
+      "delta": -0.007320945233012058
+    }
+  },
+  "experiment": "E01",
+  "run": "final-candidate-01",
+  "control": [
+    "E00",
+    "baseline"
+  ],
+  "verifier_sha256": "81eb2038845ac65c9d8f8134d4e73a93f4c3a2788f489593ba60590cafd9f7f9"
+}

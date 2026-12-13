@@ -40,7 +40,7 @@
 
 ```bash
 uv venv --python 3.12
-uv pip install --python .venv/bin/python -r requirements-jupyter-ml.txt
+uv sync
 ```
 
 Если нужен Jupyter, после установки запусти:
@@ -142,6 +142,26 @@ uv pip install --python .venv/bin/python -r requirements-jupyter-ml.txt
 Скрипт проверяет уникальность пар, соответствие тестовым ключам и конечность
 каждого score. В Git не добавляй исходные данные, прогнозы, модели и секреты.
 
+Чтобы получить предикты для `test.csv` после выбора эксперимента, обучи его на
+всех размеченных днях `0–4`:
+
+```bash
+.venv/bin/python -m ranking.predict_test E00 \
+  --output artifacts/E00/final-test/predictions.parquet \
+  --csv-output artifacts/E00/final-test/predictions.csv
+```
+
+Для промежуточного кандидата повтори команду с его ID и отдельной меткой:
+
+```bash
+.venv/bin/python -m ranking.predict_test E01 \
+  --output artifacts/E01/final-candidate-01/test-predictions.parquet \
+  --csv-output submissions/E01-final-candidate-01/submission.csv
+```
+
+После этого упакуй выбранный CSV командой выше. Результат должен быть
+`submission-top10.txt` в отдельном каталоге `submissions/`.
+
 ## Структура репозитория
 
 ```text
@@ -159,7 +179,8 @@ uv pip install --python .venv/bin/python -r requirements-jupyter-ml.txt
 ├── .codex/skills/                # проектные skills
 ├── agent.md                      # протокол экспериментов и проверки
 ├── AGENTS.md                     # правила работы с проектом
-└── requirements-jupyter-ml.txt   # Jupyter, визуализация и ML-зависимости
+├── pyproject.toml                # описание проекта и зависимости
+└── uv.lock                       # зафиксированные версии зависимостей
 ```
 
 Обоснование хранения tools и локальных `justfile` находится в
@@ -204,3 +225,22 @@ just --justfile tools/gigachat/justfile \
 
 Подробные правила проекта находятся в [AGENTS.md](AGENTS.md), а правила полного
 цикла — в [agent.md](agent.md).
+
+## Подготовленные результаты
+
+Текущая финальная версия использует E00/pctr, потому что проверенный E01
+уступил контролю. Готовый файл для отправки находится в
+[submissions/final/submission-top10.txt](submissions/final/submission-top10.txt).
+Исходный ответ с колонками `search_id,item_id,score` находится в
+[submissions/final/submission.csv](submissions/final/submission.csv).
+
+Промежуточные варианты сохранены отдельно:
+
+- [E00 test predictions](artifacts/E00/final-test/) — Parquet и CSV базовой модели;
+- [E00 submission](submissions/E00-baseline/submission-top10.txt) — упакованный baseline;
+- [E01 validation predictions](artifacts/E01/final-candidate-01/predictions.parquet) —
+  прогнозы на дне 3;
+- [E01 test predictions](artifacts/E01/final-candidate-01/test-predictions.parquet) —
+  прогнозы кандидата для `test.csv`;
+- [E01 submission](submissions/E01-final-candidate-01/submission-top10.txt) —
+  упакованный, но отклонённый по метрике кандидат.

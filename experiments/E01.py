@@ -10,6 +10,8 @@ PARAMS = dict(
 
 
 def predict(train, target, valid):
+    train = train.copy()
+    valid = valid.copy()
     for frame in (train, valid):
         for name in PARAMS["cat_features"]:
             frame[name] = frame[name].astype("string").fillna("unknown").astype(str)

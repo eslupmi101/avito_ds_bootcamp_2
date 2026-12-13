@@ -37,7 +37,7 @@ tool находятся рядом в `tools/gigachat/`, а не в профил
 ## Исследователь
 
 Профиль [researcher](.codex/agents/researcher.toml). Запускай из корня с Python 3.12
-и зависимостями из requirements-jupyter-ml.txt. Нужен локальный data/train.csv.
+и зависимостями из `pyproject.toml` через `uv sync`. Нужен локальный data/train.csv.
 Для нового ID сначала напиши карточку по образцу [E01](research/E01.md).
 Цель и метрику смотри в data/README.md. Для эксперимента определи в модуле:
 

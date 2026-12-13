@@ -1,0 +1,30 @@
+[project]
+name = "avito-ds-bootcamp-2"
+version = "0.1.0"
+description = "Avito DS Bootcamp ranking experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "catboost",
+    "ipykernel",
+    "ipywidgets",
+    "jupyterlab",
+    "lightgbm",
+    "matplotlib",
+    "nbformat",
+    "notebook",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "pdf2image",
+    "plotly",
+    "pyarrow",
+    "python-dotenv",
+    "requests",
+    "scikit-learn",
+    "scipy",
+    "seaborn",
+    "xgboost",
+]
+
+[tool.uv]
+package = false
